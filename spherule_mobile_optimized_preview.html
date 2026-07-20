@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spherule — Mobile Optimized Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#000;
+      --text:#fff;
+      --muted:rgba(255,255,255,.78);
+      --card:#101010;
+      --accent:#ffffff;
+      --radius:20px;
+      --max:1200px;
+      --pad:clamp(16px, 4vw, 31px);
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:'Roboto','Inter',sans-serif;
+      overflow-x:hidden;
+      background:#fff;
+      color:#111;
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+    }
+    img{max-width:100%;display:block}
+    a{text-decoration:none}
+    button{font:inherit}
+
+    .wrap{width:min(var(--max),100% - 2*var(--pad));margin:0 auto}
+
+    .landingpage{
+      min-height:100svh;
+      background:url('images/bg.png') center/cover no-repeat;
+      color:var(--text);
+      overflow:hidden;
+      position:relative;
+    }
+    .landingpage::before{
+      content:"";
+      position:absolute;inset:0;
+      background:linear-gradient(to bottom, rgba(0,0,0,.30), rgba(0,0,0,.28));
+      pointer-events:none;
+    }
+    .landingpage > *{position:relative;z-index:1}
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:18px var(--pad);
+      width:100%;
+      background:rgba(0,0,0,.18);
+      backdrop-filter:blur(14px);
+      -webkit-backdrop-filter:blur(14px);
+      box-shadow:0 8px 32px rgba(0,0,0,.18);
+      position:sticky;
+      top:0;
+      z-index:10;
+    }
+    .nav__image img{width:110px;height:auto;transition:.2s ease}
+    .nav__image img:hover{opacity:.85}
+
+    .nav__links,
+    .nav__buttons{display:flex;align-items:center;gap:clamp(18px,3vw,50px)}
+
+    .nav__links a,
+    .nav__buttons a,
+    .nav__dropdown a{
+      color:#fff;
+      font-size:clamp(15px,1.4vw,18px);
+      transition:.2s ease;
+    }
+    .nav__links a:hover,
+    .nav__buttons a:hover{opacity:.75}
+
+    .nav__buttons a{
+      background:#000;
+      padding:10px 20px;
+      border-radius:999px;
+    }
+
+    #dropdownButton{
+      display:none;
+      background:transparent;
+      border:none;
+      padding:4px;
+      cursor:pointer;
+    }
+    #dropdownButton img{width:30px;height:30px}
+
+    .nav__dropdown{
+      display:none;
+      flex-direction:column;
+      position:absolute;
+      right:var(--pad);
+      top:72px;
+      width:min(260px, calc(100vw - (var(--pad) * 2)));
+      background:#fff;
+      border-radius:16px;
+      padding:10px 0;
+      box-shadow:0 15px 38px rgba(0,0,0,.27), 0 10px 12px rgba(0,0,0,.2);
+      overflow:hidden;
+    }
+    .nav__dropdown a{
+      color:#111;
+      width:100%;
+      text-align:center;
+      padding:12px 16px;
+      font-weight:500;
+    }
+    .nav__dropdown a:hover{background:#f0f0f0}
+    .nav__dropdown hr{
+      width:72%;
+      margin:4px auto;
+      border:0;
+      height:1px;
+      background:#111;
+      opacity:.18;
+    }
+
+    .landingpage__herotext{
+      min-height:calc(100svh - 86px);
+      display:grid;
+      place-items:center;
+      text-align:center;
+      padding:clamp(40px, 8vw, 80px) 0 28px;
+      color:#fff;
+      animation:fade 1.1s ease-in-out forwards;
+    }
+    .hero-inner{width:min(900px,100% - 2*var(--pad))}
+    .landingpage__herotext h1{
+      font-size:clamp(2rem, 7vw, 4.3rem);
+      line-height:1.02;
+      letter-spacing:.5px;
+      margin-bottom:18px;
+    }
+    .landingpage__herotext p{
+      max-width:42rem;
+      margin:0 auto 30px;
+      font-size:clamp(.98rem, 2.8vw, 1.15rem);
+      line-height:1.6;
+      letter-spacing:.6px;
+      color:var(--muted);
+      text-wrap:balance;
+    }
+    .explore,
+    .page4__button button,
+    .page6__smallarea--buttons button{
+      border:none;
+      border-radius:999px;
+      cursor:pointer;
+      transition:.2s ease;
+      -webkit-tap-highlight-color:transparent;
+    }
+    .explore{
+      background:#000;
+      color:#fff;
+      padding:14px 26px;
+      font-size:16px;
+    }
+    .explore:hover{opacity:.82}
+
+    .landingpage__arrow{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:10px 0 34px;
+    }
+    .landingpage__arrow img{
+      width:34px;height:34px;
+      animation:bounce 1.5s infinite ease-in-out;
+    }
+
+    .secondpage,
+    .page3,
+    .page4,
+    .page5,
+    .page6{padding:clamp(56px, 9vw, 96px) 0}
+
+    .secondpage{
+      text-align:center;
+      overflow:hidden;
+    }
+    .secondpage__text h1,
+    .page3__text h1,
+    .page4__text h1,
+    .page5 h1{
+      font-size:clamp(2rem, 5vw, 3.75rem);
+      line-height:1.05;
+      letter-spacing:.5px;
+      margin-bottom:16px;
+    }
+    .secondpage__text p,
+    .page3__text p,
+    .page4__text p{
+      font-size:clamp(.95rem, 2.4vw, 1.05rem);
+      line-height:1.7;
+      color:#333;
+      letter-spacing:.4px;
+      width:min(900px, 100% - 2*var(--pad));
+      margin:0 auto;
+    }
+    .secondpage__images{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      width:max-content;
+      padding:28px var(--pad) 0;
+      animation:spin 20s linear infinite;
+      will-change:transform;
+    }
+    .secondpage__images img{
+      width:clamp(190px, 52vw, 340px);
+      border-radius:18px;
+      flex:0 0 auto;
+    }
+
+    .page3{
+      display:grid;
+      grid-template-columns:minmax(0, 1fr) minmax(0, .9fr);
+      gap:clamp(24px, 4vw, 40px);
+      align-items:start;
+    }
+    .page3__left{min-width:0}
+    .page3__text p{width:100%;margin:0 0 34px}
+    .page3__details{display:grid;gap:18px}
+    .page3__details--1,
+    .page3__details--2,
+    .page3__details--3{
+      display:flex;
+      gap:18px;
+      align-items:flex-start;
+      padding:16px;
+      border-radius:18px;
+      background:#fafafa;
+      border:1px solid #eee;
+    }
+    .page3__details img{width:48px;height:48px;object-fit:contain}
+    .page3__details h2{font-size:1.12rem;margin-bottom:6px}
+    .page3__details p{font-size:.98rem;line-height:1.55;color:#444}
+    .page3__rightimage{display:block}
+
+    .page4{text-align:center}
+    .page4__images{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:20px;
+      align-items:stretch;
+      margin:34px auto 28px;
+      width:min(1100px, 100% - 2*var(--pad));
+    }
+    .page4__images img{
+      width:100%;
+      height:auto;
+      border-radius:18px;
+      transition:.25s ease;
+    }
+    .page4__images img:hover{opacity:.86;transform:translateY(-2px)}
+    .page4__button button,
+    .page6__smallarea--buttons button{
+      padding:14px 24px;
+      font-size:16px;
+    }
+    .page4__button button{background:#000;color:#fff}
+    .page4__button button:hover{opacity:.82}
+
+    .page5{text-align:center}
+    .page5__reviews{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:20px;
+      width:min(1100px, 100% - 2*var(--pad));
+      margin:0 auto;
+    }
+    .page5__reviews img{width:100%;height:auto;border-radius:18px}
+
+    .page6{padding-bottom:24px}
+    .page6 a:hover{text-decoration:underline;opacity:.82}
+
+    .page6__smallarea{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:24px;
+      padding:clamp(24px, 5vw, 64px);
+      background:#f5f5f5;
+      border-radius:24px;
+      width:min(1100px, 100% - 2*var(--pad));
+      margin:0 auto 28px;
+    }
+    .page6__smallarea--text{max-width:620px}
+    .page6__smallarea--text h1{font-size:clamp(1.4rem, 3.8vw, 2.1rem);margin-bottom:12px}
+    .page6__smallarea--text p{font-size:1rem;line-height:1.7;color:#444}
+    .page6__smallarea--buttons{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+    .page6__smallarea--buttons button{border:1px solid #111;background:transparent;color:#111}
+    .page6__smallarea--buttons button:last-child{background:#000;color:#fff;border-color:#000}
+
+    footer{
+      background:#000;
+      color:#fff;
+      padding:28px var(--pad) 20px;
+      border-radius:24px;
+      width:min(1200px, 100% - 2*var(--pad));
+      margin:0 auto;
+    }
+    .footer__up,
+    .footer__down{
+      display:flex;
+      justify-content:space-between;
+      gap:20px;
+      align-items:flex-start;
+    }
+    .footer__up{margin-bottom:28px}
+    .footer__leftside--text img{margin-bottom:14px;width:110px;height:auto}
+    .footer__leftside--text p{max-width:420px;line-height:1.7;color:rgba(255,255,255,.82);margin-bottom:22px}
+    .footer__leftside--links{
+      display:flex;
+      flex-wrap:wrap;
+      gap:16px 24px;
+    }
+    .footer__leftside--links a,
+    .footer__down--rightside a{
+      color:#fff;
+      font-size:1rem;
+      font-weight:300;
+      transition:.2s ease;
+    }
+    .footer__down{
+      border-top:1px solid rgba(255,255,255,.22);
+      padding-top:18px;
+      align-items:center;
+    }
+    .footer__down--rightside{display:flex;flex-wrap:wrap;gap:12px 16px}
+
+    @keyframes fade{from{opacity:0}to{opacity:1}}
+    @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+    @keyframes spin{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 10px))}}
+
+    @media (max-width: 900px){
+      .page3{grid-template-columns:1fr}
+      .page4__images,
+      .page5__reviews{grid-template-columns:1fr 1fr}
+      .page6__smallarea,
+      .footer__up,
+      .footer__down{flex-direction:column;align-items:flex-start}
+      .page6__smallarea--buttons{justify-content:flex-start}
+    }
+
+    @media (max-width: 740px){
+      .nav__links,
+      .nav__buttons a{display:none}
+      #dropdownButton{display:inline-flex}
+      .nav__buttons{gap:10px}
+      .landingpage__herotext{min-height:calc(100svh - 72px);padding-top:28px}
+      .landingpage__arrow{padding-bottom:26px}
+      .page4__images,
+      .page5__reviews{grid-template-columns:1fr}
+      .secondpage__images{gap:14px;animation-duration:18s}
+      .secondpage__images img{width:78vw;max-width:320px}
+      .page3__details--1,
+      .page3__details--2,
+      .page3__details--3{padding:14px}
+    }
+
+    @media (max-width: 520px){
+      header{padding:14px 16px}
+      .nav__image img{width:96px}
+      .landingpage__herotext p{letter-spacing:.2px}
+      .explore,.page4__button button,.page6__smallarea--buttons button{width:100%;max-width:320px}
+      .page3__details img{width:42px;height:42px}
+      footer{border-radius:18px}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none!important;transition:none!important}
+    }
+  </style>
+</head>
+<body>
+  <div class="landingpage" id="page1">
+    <header id="header">
+      <div class="nav__image">
+        <a href="#page1"><img src="images/Fictional company logo.png" alt="Spherule Logo"></a>
+      </div>
+
+      <div class="nav__links">
+        <a href="#page1">Home</a>
+        <a href="#page2">Explore</a>
+        <a href="#page3">About Us</a>
+      </div>
+
+      <div class="nav__buttons">
+        <a href="#page6">Contact</a>
+        <button id="dropdownButton" type="button" aria-label="Open menu" aria-expanded="false">
+          <img src="images/Menu White.png" alt="">
+        </button>
+      </div>
+
+      <div class="nav__dropdown" id="dropdownMenu">
+        <a href="#page1">Home</a>
+        <a href="#page2">Explore</a>
+        <a href="#page3">About Us</a>
+        <hr>
+        <a href="#page6" class="contact">Contact</a>
+      </div>
+    </header>
+
+    <div class="landingpage__herotext wrap">
+      <div class="hero-inner">
+        <h1>Discover Norway's <br> Breathtaking Beauty</h1>
+        <p>Embark on a journey through Norway's stunning fjords, vibrant cities, and Northern Lights. Your gateway to unforgettable experiences!</p>
+        <a href="#page2"><button class="explore">Explore Now</button></a>
+      </div>
+    </div>
+
+    <div class="landingpage__arrow">
+      <img src="images/white down arrow.png" alt="arrow">
+    </div>
+  </div>
+
+  <section class="secondpage" id="page2">
+    <div class="secondpage__text wrap">
+      <h1>Exploring Norway’s breathtaking scenery & landscapes</h1>
+      <p>Discover Norway’s Wonders Effortlessly – Your shortcut to one-click adventures!</p>
+    </div>
+    <div class="carousel__container">
+      <div class="secondpage__images">
+        <img src="images/Oslo - Norway.png" alt="Oslo, Norway">
+        <img src="images/Bergen - Norway.png" alt="Bergen, Norway">
+        <img src="images/Tromsø - Norway.png" alt="Tromsø, Norway">
+        <img src="images/Oslo - Norway.png" alt="Oslo, Norway">
+        <img src="images/Bergen - Norway.png" alt="Bergen, Norway">
+        <img src="images/Tromsø - Norway.png" alt="Tromsø, Norway">
+      </div>
+    </div>
+  </section>
+
+  <section class="page3 wrap" id="page3">
+    <div class="page3__left">
+      <div class="page3__text">
+        <h1>How Our Platform Works</h1>
+        <p>Set your travel goals, optimize your itinerary, and explore Norway with ease. Our smart technology helps you plan the perfect adventure, from fjord cruises to Northern Lights excursions.</p>
+      </div>
+      <div class="page3__details">
+        <div class="page3__details--1">
+          <div class="page3__details--1--img"><img src="images/Location Icon.png" alt="Location Icon"></div>
+          <div class="page3__details--1--text"><h2>Choose Your Destination</h2><p>Select from thousands of beautiful places</p></div>
+        </div>
+        <div class="page3__details--2">
+          <div class="page3__details--2--img"><img src="images/Travel Bag Icon.png" alt="Travel Bag Icon"></div>
+          <div class="page3__details--2--text"><h2>Personalize Your Trip</h2><p>Get custom itineraries tailored to your preferences</p></div>
+        </div>
+        <div class="page3__details--3">
+          <div class="page3__details--3--img"><img src="images/Moving Location Icon.png" alt="Location Icon"></div>
+          <div class="page3__details--3--text"><h2>Travel Effortlessly</h2><p>Book and explore Norway without hassle</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page4" id="page4">
+    <div class="page4__text wrap">
+      <h1>Flexible Travel Plans for Every Explorer</h1>
+      <p>Set your travel goals, optimize your itinerary, and explore Norway with ease. Our smart technology helps you plan the perfect adventure, from fjord cruises to Northern Lights excursions.</p>
+    </div>
+    <div class="page4__images">
+      <img src="images/Fjordview Cabin Price.png" alt="Fjordview Cabin Retreat">
+      <img src="images/Northern Lights Lodge Price.png" alt="Northern Lights Lodge">
+      <img src="images/Oslo Forest Hideaway Price.png" alt="Oslo Forest Hideaway">
+    </div>
+    <div class="page4__button">
+      <a href="#page2"><button class="explore">Explore More</button></a>
+    </div>
+  </section>
+
+  <section class="page5" id="page5">
+    <h1>Hear What Travelers Say About Their <br>Nordic Adventure!</h1>
+    <div class="page5__reviews">
+      <img src="images/Review 1.png" alt="Review 1">
+      <img src="images/Review 2.png" alt="Review 2">
+      <img src="images/Review 3.png" alt="Review 3">
+    </div>
+  </section>
+
+  <section class="page6" id="page6">
+    <div class="page6__smallarea">
+      <div class="page6__smallarea--text">
+        <h1>Ready to Explore Norway’s?</h1>
+        <p>Start your journey today with expert planning, seamless booking, and unforgettable experiences.</p>
+      </div>
+      <div class="page6__smallarea--buttons">
+        <button class="bt1">Learn More</button>
+        <button class="bt2">Start Your Adventure</button>
+      </div>
+    </div>
+
+    <footer id="footer">
+      <div class="footer__up">
+        <div class="footer__leftside">
+          <div class="footer__leftside--text">
+            <img src="images/Fictional company logo.png" alt="Spherule Logo">
+            <p>We help travelers explore Norway’s wonders effortlessly with smart planning and expert guides.</p>
+          </div>
+          <div class="footer__leftside--links">
+            <a href="#page1">Home</a>
+            <a href="#page2">Explore</a>
+            <a href="#page3">About Us</a>
+            <a href="#page6">Contact</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__down">
+        <div class="footer__down--leftside"><p>© 2024 TinyUI. All rights reserved.</p></div>
+        <div class="footer__down--rightside">
+          <a href="#">Terms</a>
+          <a href="#">Privacy</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <script>
+    const dropdownMenu = document.querySelector(".nav__dropdown");
+    const dropdownButton = document.querySelector("#dropdownButton");
+    const slider = document.querySelector(".secondpage__images");
+
+    let dropdownOpen = false;
+
+    function openDropdown() {
+      dropdownMenu.style.display = "flex";
+      dropdownButton.setAttribute("aria-expanded", "true");
+      dropdownOpen = true;
+    }
+
+    function closeDropdown() {
+      dropdownMenu.style.display = "none";
+      dropdownButton.setAttribute("aria-expanded", "false");
+      dropdownOpen = false;
+    }
+
+    dropdownButton.addEventListener("click", (e) => {
+      e.stopPropagation();
+      dropdownOpen ? closeDropdown() : openDropdown();
+    });
+
+    document.addEventListener("click", (e) => {
+      if (dropdownOpen && !dropdownMenu.contains(e.target) && !dropdownButton.contains(e.target)) {
+        closeDropdown();
+      }
+    });
+
+    dropdownMenu.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", closeDropdown);
+    });
+
+    if (slider) slider.innerHTML += slider.innerHTML;
+  </script>
+</body>
+</html>
