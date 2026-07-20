@@ -371,7 +371,7 @@ header .nav__buttons button img {
     margin-bottom: 80px;
     margin-top: 80px;
     flex-wrap: wrap;
-    width: 100%;
+    /* width: 100%; */
 }
 .page3__left {
     display: flex;
