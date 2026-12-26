@@ -30,6 +30,91 @@
       -webkit-font-smoothing:antialiased;
       text-rendering:optimizeLegibility;
     }
+    @keyframes moveInFromTop {
+    0% {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes moveInFromLeft {
+    0% {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+@keyframes moveInFromRight {
+    0% {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+@keyframes scrollOut {
+    0% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    50% {
+        transform: translateX(-50px);
+        opacity: 0.5;
+    }
+    100% {
+        transform: translateX(-100px);
+        opacity: 0;
+        display: none;
+    }
+}
+@keyframes scrollIn {
+    0% {
+        transform: translateX(100px);
+        opacity: 0;
+    }
+    50% {
+        transform: translateX(50px);
+        opacity: 0.5;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+@keyframes fade {
+    0% {
+        opacity: 0;
+    }
+    50% {
+        opacity: 0.5;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+@keyframes appear {
+    from {
+        opacity: 0;
+        scale: 0.5;
+    }
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+@keyframes spin {
+    from {transform: translateX(0);}
+    to {transform: translateX(calc(-50% - 20px));}
+}
+
     img{max-width:100%;display:block}
     a{text-decoration:none}
     button{font:inherit}
@@ -66,16 +151,24 @@
       top:0;
       z-index:10;
     }
-    .nav__image img{width:110px;height:auto;transition:.2s ease}
+    .nav__image img{width:110px;height:auto;transition:.2s ease; animation: moveInFromLeft 1s ease-out forwards;}
     .nav__image img:hover{opacity:.85}
+
+    .nav__links{animation: moveInFromRight 1s ease-out forwards;}
 
     .nav__links,
     .nav__buttons{display:flex;align-items:center;gap:clamp(18px,3vw,50px)}
+    .nav__buttons:hover{opacity: 0.8;
+    scale: calc(0.96);
+    transition: 0.25s ease-in-out;}
+
+    .nav__dropdown{animation: moveInFromRight 1s ease-out forwards;}
 
     .nav__links a,
     .nav__buttons a,
     .nav__dropdown a{
       color:#fff;
+      font-weight:normal;
       font-size:clamp(15px,1.4vw,18px);
       transition:.2s ease;
     }
@@ -303,6 +396,28 @@
     .page6__smallarea--buttons{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
     .page6__smallarea--buttons button{border:1px solid #111;background:transparent;color:#111}
     .page6__smallarea--buttons button:last-child{background:#000;color:#fff;border-color:#000}
+
+    .page6__smallarea--buttons button:last-child {
+    background-color: black;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 40px;
+    font-size: 18px;
+    cursor: pointer;
+    margin-left: 20px;
+    transition: 0.3s ease-in-out;
+}
+.page6__smallarea--buttons button:hover:first-child {
+    background-color: black;
+    color: white;
+    transition: 0.3s ease-in-out;
+    opacity: 1;
+}
+.page6__smallarea--buttons button:hover {
+    opacity: 0.8;
+    transition: ease-in-out 0.25s;
+}
 
     footer{
       background:#000;
